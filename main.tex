@@ -1,0 +1,609 @@
+\documentclass[
+%twocolumn,
+pdflatex,
+sn-mathphys-num
+]{sn-jnl}
+
+\usepackage{graphicx}%
+\usepackage{multirow}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{amsthm}%
+\usepackage{mathrsfs}%
+\usepackage[title]{appendix}%
+\usepackage{textcomp}%
+\usepackage{manyfoot}%
+\usepackage{booktabs}%
+\usepackage{algorithm}%
+\usepackage{algorithmicx}%
+\usepackage{algpseudocode}%
+\usepackage{listings}%
+\theoremstyle{thmstyleone}%
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}%
+\theoremstyle{thmstyletwo}%
+\newtheorem{example}{Example}%
+\newtheorem{remark}{Remark}%
+
+\theoremstyle{thmstylethree}%
+\newtheorem{definition}{Definition}%
+
+\setlength{\oddsidemargin}{-7.50mm}
+\setlength{\evensidemargin}{-7.50mm}
+\setlength{\textwidth}{175mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{260mm}
+
+\raggedbottom
+%%\unnumbered% uncomment this for unnumbered level heads
+
+\usepackage{graphicx}% Include figure files
+\usepackage{dcolumn}% Align table columns on decimal point
+\usepackage{bm}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{xfrac}
+\usepackage{mathrsfs}
+\usepackage{comment}
+
+\usepackage{hyperref}
+\usepackage[dvipsnames]{xcolor}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+   urlcolor=blue
+   }
+
+\def\bea{\begin{eqnarray}}
+\def\eea{\end{eqnarray}}
+\def\beq{\begin{equation}}
+\def\eeq{\end{equation}}
+\def\f{\frac}
+\def\k{\kappa}
+\def\e{\epsilon}
+\def\ve{\varepsilon}
+\def\b{\beta}
+\def\D{\Delta}
+\def\h{\theta}
+\def\t{\tau}
+\def\a{\alpha}
+\def\g{\gamma}
+
+\def\vv{\mathbf{v}}
+\def\rv{\mathbf{r}}
+\def\nv{\mathbf{n}}
+\def\Fv{\mathbf{F}}
+\def\vs{\mathbf{v}_{\rm shear}}
+\def\gd{\dot{\gamma}}
+
+% Figures: upload fig1.png--fig4.png to the Overleaf project (root or this folder)
+\graphicspath{{./}{final_natphys_figures/main/}}
+
+\newcommand{\edit}[1]{\begingroup\color[rgb]{0,0.5,1}#1\endgroup}
+
+\begin{document}
+
+\title[Selective activation drives steady shear rheology in size-asymmetric mixtures]{Selective activation drives steady shear rheology in size-asymmetric mixtures}
+
+
+\author*[1]{\fnm{Amir} \sur{Shee}}\email{amir.shee@uvm.edu}
+
+\author*[1]{\fnm{Haicen} \sur{Yue}}\email{haicen.yue@uvm.edu}
+
+
+\affil*[1]{\orgdiv{Department of Physics}, \orgname{University of Vermont}, \orgaddress{\street{184 S Prospect St}, \city{Burlington}, \postcode{05405}, \state{VT}, \country{USA}}}
+
+\abstract{
+Rigidity and flow are ubiquitous features of biological tissues, active colloids, and granular media, underlying the transition between fluid-like and solid-like states. The mechanical response of such materials depends not only on the overall activity level but also on how motility is distributed among their constituents. Here we use three-dimensional simulations of a dense binary mixture of soft particles with a controlled size disparity to show that reallocating self-propulsion between small and large particles triggers a sharp fluid--to--glass transition under steady shear. When only the small particles are motile, their interstitial motion breaks local cages, relaxes stress and suppresses the yield stress, producing a flowing state. By contrast, when only the large particles are motile, the system dynamically arrests: it develops a finite yield stress, a strongly enhanced viscosity and intermittent, skewed stress fluctuations. A PDI-preserving swap of which size class is motile, and a comparison of selective versus random activation at the same active fraction, isolate motility allocation from polydispersity and from the mean activity. We map the onset of rigidity as a function of active fraction, size ratio, and packing density, and identify motility allocation as a key control parameter for tuning the mechanical properties of dense active matter. This mechanism is generic to composite media comprising coexisting mobile and immobile components, offering a strategy for designing reconfigurable soft materials.
+}
+
+
+
+%\keywords{glass transition, size-asymmetry, selective activation}
+
+
+\maketitle
+
+% === General Intro ===
+How disordered materials develop mechanical rigidity and undergo glassy arrest remains a fundamental challenge in soft condensed matter and nonequilibrium statistical physics~\cite{Liu1998, Berthier2011}.
+%
+In dense particulate systems, transitions between flowing and arrested states such as jamming and the glass transition emerge from collective constraints on motion rather than symmetry breaking~\cite{Ohern2002, Xu2009}.
+%
+While passive systems typically vitrify upon cooling or compression, active matter composed of self propelled particles can either fluidize or rigidify dense assemblies~\cite{Fily2012, Berthier2013, Ni2013}.
+%
+Despite extensive progress, it remains unclear whether rigidity in heterogeneous active materials is controlled primarily by the magnitude of activity or by how motility is distributed among constituents, and whether this distinction can qualitatively reshape the glass transition.
+
+
+
+
+% === Active Matter ===
+Active matter consists of self propelled particles that continuously convert energy into motion and exhibit a wealth of nonequilibrium phenomena such as motility induced phase separation, giant number fluctuations, hyperuniformity, anomalous rheological responses, and glasslike dynamics~\cite{Cates2015, Fily2012, Hatwalne2004, Marchetti2013, Berthier2013, Ni2013, Arora2024}.
+%
+In dense regimes, activity competes with crowding induced constraints, leading either to accelerated structural relaxation or to the emergence of active glassy behavior~\cite{Paoluzzi2022, Klongvessa2019}.
+%
+Computational studies demonstrate that persistent self-propulsion can postpone or suppress the glass transition~\cite{Berthier2014, Ni2013} yet, in other regimes, bolster mechanical rigidity~\cite{Berthier2017, Bi2016}.
+%
+Not only the magnitude of activity but also its spatial distribution, i.e., which particles are motile, can critically shape the material response~\cite{Baconnier2022, Madden2022}.
+%
+This is particularly relevant in multicomponent media such as tissues~\cite{Bi2015, Bi2016, Das2021} to granular assemblies~\cite{Peshkov2016}, and active colloids~\cite{Palacci2013}, where constituents differ in size, interaction strength, or propulsion mechanism.
+%
+Although mixtures of active and passive particles exhibit rich phase behavior~\cite{Dolai2018,Madden2022}, the role of motility allocation among size‐disparate species remains largely unexplored.
+
+
+
+
+
+
+% === Size heterogenity ===
+Size heterogeneity is a fundamental feature of natural and engineered particulate media, profoundly shaping their flow and mechanical response~\cite{Zaccarelli2015, Behera2017, Pihlajamaa2023, Jiang2023}.
+%
+A broad range of particle sizes, from cells and proteins in blood to microbes and clay in soils and biofilms, creates non-Newtonian flow and yield stress behavior essential for circulation, nutrient transport and soil stability~\cite{Popel2005, Young2004}.
+%
+In composite hydrogels and industrial slurries, adjusting filler sizes from nanometers to micrometers allows precise control of yield stress and the onset of shear-thinning and shear-thickening behavior~\cite{Papadopoulou2020, Truskett2000}.
+%
+Despite the clear importance of size contrast in passive suspensions, most studies of active-passive mixtures have assumed near-monodispersity or only weak polydispersity between the self propelled and Brownian components~\cite{Mo2024, Bayram2023, Shee2025}.
+%
+Yet many practical systems, ranging from drug delivery carriers among inert nanoparticles to motile microbes navigating mineral laden soils, exhibit pronounced size disparity in which small inclusions infiltrate and lubricate force chains to fluidize the medium while large inert particles act as rigid obstacles that reinforce jamming and restore a finite yield stress.
+
+
+
+
+
+
+% === Active-Passive Mixtures ===
+Active particles can drive self-organization in mixtures of active and passive components, reorganizing the spatial distribution of passive particles and giving rise to collective patterns~\cite{Dolai2018, Madden2022}.
+%
+Their rotational motion can disrupt clusters even in overdamped Newtonian fluids, where passive particles otherwise stream along shear lines thereby modifying microstructure under flow~\cite{Mo2024}.
+%
+Non-monotonic dependencies on particle-specific surface area have been reported in the rheology of silica suspensions, highlighting how surface geometry couples to activity~\cite{Papadopoulou2020}.
+%
+At low shear rates, active--passive suspensions display a reduced viscosity relative to passive Newtonian fluids, and increasing the fraction of active particles further lowers the low-shear viscosity~\cite{Mo2024}.
+%
+Under high shear, active species can delay the onset of shear thickening, extend the shear-thinning regime, and at extreme activity levels induce a motility-driven shear-thickening transition~\cite{Bayram2023}.
+%
+Near the random close-packing limit, introducing a small fraction of active particles into a hard-sphere glass dramatically enhances passive-particle mobility and even triggers crystallization~\cite{Ni2014}.
+%
+Beyond rheology, active suspensions can phase-separate into rotating clusters or ``rotors'' via activity-driven self-assembly rather than equilibrium forces~\cite{Schwarz-Linek2012}, and light-activated colloids readily form persistent dynamic ``living crystals'' under sustained illumination~\cite{Palacci2013}.
+%
+Moreover, in dense colloidal gels, active doping controls the mode of failure, shifting from brittle to ductile transition as activity increases~\cite{Zhou2024}.
+
+
+
+
+% === Aim of the paper ====
+We aim to study a densely packed binary mixture of active and passive soft Brownian particles in three dimensions, systematically varying (1) the size ratio between passive and active species, (2) the number ratio (via the active particle fraction), and (3) the overall packing density.
+%
+We show that altering the motility partitioning through size ratio induces a sharp glass transition: when small particles are active, their interstitial motion disrupts local cages and fluidizes the assembly; by contrast, when large particles are active, the system arrests, exhibiting a finite yield stress and heterogeneous stress fluctuations.
+%
+Because the mapping $(\alpha,\beta)\to(1-\alpha,1/\beta)$ preserves the size distribution while exchanging which class is motile, and because random activation at the same $\alpha$ holds the mean activity fixed, these two operations separate allocation from polydispersity and from the overall active fraction.
+
+
+
+
+
+
+% === Outline of the paper ====
+\vskip 0.2cm
+We first identify three PDI-preserving pairs (Systems~I--III; Table~\ref{tab:1} and Fig.~\ref{fig:1}).
+%
+At fixed packing density $\phi=0.69$, we then measure shear-stress distributions, Herschel--Bulkley flow curves, and the yield stress $\sigma_Y(\alpha,\beta)$, and introduce a swap asymmetry $\mathcal{A}$ that compares each state with its PDI-preserving partner.
+%
+A protocol control---selective versus random activation at $\alpha=0.5$---isolates allocation from mean activity, including at neighbouring densities $\phi=0.68$ and $0.69$.
+%
+Finally, we vary $\phi$ at fixed $\alpha=0.5$ and test whether rigidity collapses with a $\beta$-dependent glass-transition density or with the packing fraction of large particles.
+%
+Supplementary Figs.~S1--S4 collect controls not shown in the main figures: near-monodisperse PDFs, flow, and stress-fluctuation maps (S1), purely passive and fully active limits (S2), size-recast structure (S3), and failed collapses, neighbouring-density flow, viscosity and nonaffine rearrangements (S4).
+
+
+%====== Figure 1 ========
+\begin{figure*}[!t]
+\begin{center}
+\includegraphics[width=\linewidth]{fig1.png}
+\caption{
+\textbf{Three-dimensional size-asymmetric active--passive mixture.}
+%
+Four particle types: active A,~B (self-propelled, P\'eclet $\mathrm{Pe}=10$) and passive C,~D.
+%
+Within each species the two radii differ by $\sqrt{2}$, which suppresses crystallization when the size ratio $\beta=R_p/R_a$ approaches unity.
+%
+Configurations at $\beta=0.5$ mix large actives with small passives; those at $\beta=2.0$ use the same size list with motility swapped, so small actives mix with large passives.
+%
+Labeled snapshots are Systems~I--III of Table~\ref{tab:1} ($\alpha=0.5$, $0.1$ and $0.9$ and their partners).
+%
+Paired snapshots are related by $(\alpha,\beta)\to(1-\alpha,1/\beta)$, which preserves the polydispersity index and only exchanges which size class is motile.
+}
+\label{fig:1}
+\end{center}
+\end{figure*}
+
+\begin{table*}[b]
+\centering
+\caption{\textbf{Polydispersity and size-distribution metrics for three representative active-passive mixtures.}
+%
+For each system (I--III), we report the active fraction $\alpha$ and size ratio $\beta = R_p/R_a$, together with the fractions of small and large particles assigned to the active and passive populations.
+%
+Size dispersity is characterized by the polydispersity index $\mathrm{PDI} = \langle R^2\rangle/\langle R\rangle^2$ and the coefficient of variation $\mathrm{CV} = \sqrt{\mathrm{PDI}-1}\times 100\%$.
+%
+The ``State'' column indicates whether the mixture exhibits a finite yield stress (``Glass'') or flows with negligible yield stress (``Fluid'') at $\phi=0.69$.
+%
+Paired rows within a given system share the same underlying size distribution and are related by the mapping $(\alpha,\beta)\rightarrow(1-\alpha,1/\beta)$, which preserves PDI and CV while exchanging motility between the small and large size classes.
+}
+\begin{tabular}{cccccccc}
+\toprule
+System & $\alpha=N_a/N$ & $\beta=R_p/R_a$ & Small & Large & PDI & CV$\%$ & State \\
+\midrule
+\multirow{2}{*}{I}
+  & $0.5$ & $0.5$ & $50\%\ (\mathrm{passive})$ & $50\%\ (\mathrm{active})$ & \multirow{2}{*}{$1.1438$} & \multirow{2}{*}{$37.92\%$} & Glass \\
+  & $0.5$ & $2.0$ & $50\%\ (\mathrm{active})$   & $50\%\ (\mathrm{passive})$ &  &  & Fluid \\
+  \midrule
+\multirow{2}{*}{II}
+  & $0.1$ & $0.5$ & $90\%\ (\mathrm{passive})$ & $10\%\ (\mathrm{active})$ & \multirow{2}{*}{$1.1060$} & \multirow{2}{*}{$32.56\%$}   & Glass \\
+  & $0.9$ & $2.0$ & $90\%\ (\mathrm{active})$   & $10\%\ (\mathrm{passive})$ & & & Fluid \\
+  \midrule
+\multirow{2}{*}{III}
+  & $0.1$ & $2.0$ & $10\%\ (\mathrm{active})$   & $90\%\ (\mathrm{passive})$ & \multirow{2}{*}{$1.0551$} & \multirow{2}{*}{$23.47\%$}  & Glass \\
+  & $0.9$ & $0.5$ & $10\%\ (\mathrm{passive})$ & $90\%\ (\mathrm{active})$ & & & Glass \\
+\bottomrule
+\end{tabular}
+\label{tab:1}
+\end{table*}
+
+
+
+\medskip
+The system comprises a binary mixture of $N=1000$ spherical active and passive Brownian particles confined in a three dimensional cubic simulation box with periodic boundary conditions.
+%
+The active and passive particles are characterized by the active fraction $\alpha=N_a/N$ where $N_a$ is the total number of active particles and by the size ratio $\beta=R_p/R_a$ where $R_p$ and $R_a$ denote the radii of passive and active particles, respectively.
+%
+Within both active and passive species, particles are subdivided into two size classes whose radii differ by a factor of $\sqrt{2}$, which suppresses crystallization when size ratio $\beta$ approaches unity.
+%
+Figure~\ref{fig:1} shows the four particle types and the six Table~\ref{tab:1} configurations at $\beta=0.5$ and $2.0$; paired snapshots share a size distribution and differ only in which class is motile.
+%
+We study the system at reduced temperature of $k_{B}T=10^{-4}$, with particles interacting via a short-range repulsive Morse potential that mimics a harmonic repulsion.
+%
+Both active and passive particles evolve under overdamped Brownian dynamics, with active particles self-propelled at P\'eclet ${\rm Pe} =10$.
+%
+Further details of the model and simulation setup are provided in the Methods.
+%
+We first fix packing density $\phi=0.69$ and explore the combined effects of varying active fraction $\a$ and size ratio $\beta$.
+%
+We then hold $\a=0.5$ and compare selective with random activation, before varying $\phi$ and $\beta$.
+
+
+%====== Figure 2 ========
+\begin{figure*}[!t]
+\begin{center}
+\includegraphics[width=\linewidth]{fig2.png}
+\caption{%
+\textbf{Asymmetric glass--fluid transition at fixed $\phi=0.69$.}
+%
+Open symbols and dashed lines denote $\beta<1$ (large actives); filled symbols and solid lines denote $\beta>1$ (small actives).
+%
+\textbf{a}, Probability density functions of $|\sigma_{xy}|$ at $\dot{\gamma}=10^{-6}$ for the six Table~\ref{tab:1} states.
+%
+\textbf{b}, Steady shear stress $\langle\sigma_{xy}\rangle$ versus $\dot{\gamma}$ for the same states, with Herschel--Bulkley overlays.
+%
+\textbf{c}, Yield stress $\sigma_Y(\beta)$ at selected $\alpha$.
+%
+\textbf{d}, $\sigma_Y(\alpha)$ at selected $\beta$.
+%
+\textbf{e}, Heat map of $\sigma_Y(\alpha,\beta)$. The dashed contour $\mathcal{S}_{\sigma}=0.5$ marks the fluid--glass boundary inferred from the skewness of $|\sigma_{xy}|$ (Supplementary Fig.~S1c,d).
+%
+\textbf{f}, Swap asymmetry $\mathcal{A}=\log_{10}[\sigma(\alpha,\beta)/\sigma(1-\alpha,1/\beta)]$ from $\langle\sigma_{xy}\rangle$ at $\dot{\gamma}=10^{-6}$. The dashed contour is $\mathcal{A}=0$.
+}
+\label{fig:2}
+\end{center}
+\end{figure*}
+\section*{Rigidity inverts when motility is reassigned}
+
+
+We apply a linear shear flow at rate $\dot{\gamma}$ (see Methods) to systems (Fig.~\ref{fig:1}) at fixed packing density $\phi=0.69$ and characterize the rheological response across the $\alpha$--$\beta$ plane.
+%
+Figure~\ref{fig:2}a shows the steady-state probability density functions (PDFs) of $|\sigma_{xy}|$ at $\dot\gamma = 10^{-6}$, revealing distinct signatures of fluid- and glass-like behaviour across the three selective-activation pairs (Table~\ref{tab:1}).
+%
+When activity is allocated to a large number of small particles ($\alpha=0.5,0.9$; $\beta=2.0$) the PDFs are broad and peak-free, reflecting rapid stress relaxation through interstitial motion and fluid-like flow.
+%
+In contrast, when only a small number of the small particles are active ($\alpha=0.1$, $\beta = 2.0$), the PDF develops a pronounced peak, signalling dynamic arrest inside rigid cages and a glassy response.
+%
+When large particles are active ($\beta =0.5$), pronounced peaks appear in the PDFs independent of $\alpha$, confirming a glassy state.
+%
+These peaks become even more dominant in near-monodisperse systems~\cite{Shee2025} (Supplementary Fig.~S1a,b).
+%
+Skewness and excess kurtosis of $|\sigma_{xy}|$ map the same crossover and are reported in Supplementary Fig.~S1c,d: in the large-active and near-monodisperse regimes the folded PDFs remain nearly symmetric about a finite stress, whereas a sufficient population of small actives produces positively skewed, heavy-tailed fluctuations.
+
+
+To quantify how selective activation controls yield stress, we plot flow curves of mean shear stress $\langle\sigma_{xy}\rangle$ versus shear rate $\dot{\gamma}$ for the $(\alpha,\beta)$ combinations in Table~\ref{tab:1} and fit them to the Herschel--Bulkley model (Fig.~\ref{fig:2}b).
+%
+In glassy states, the flow curves display a finite yield-stress plateau at low $\dot{\gamma}$, reflecting the force-chain network's resistance to deformation; in fluidized states, the stress decays, indicating continuous cage breakage and flow.
+%
+In near-monodisperse systems, the flow curves display glassy dynamics across all active fractions~\cite{Shee2025} (Supplementary Fig.~S1a,b).
+%
+In equally mixed System~I ($\alpha=0.5$), activating large particles leads to a glassy state, while activating small particles leads to a fluid state.
+%
+System~II transitions from a glassy response when $10\%$ of large particles are active ($\alpha=0.1$, $\beta=0.5$) to fluid behaviour upon activating $90\%$ of small particles ($\alpha=0.9$, $\beta=2.0$).
+%
+In contrast, System~III remains glassy for both $10\%$ small active ($\alpha=0.1$, $\beta=2.0$) and $90\%$ large active ($\alpha=0.9$, $\beta=0.5$) configurations.
+%
+These rheological switches in Systems~I and~II isolate motility allocation at fixed PDI: the size distribution is unchanged, only which class is motile.
+
+
+%
+We extract the yield stress $\sigma_Y$ from each Herschel--Bulkley fit and plot it in Fig.~\ref{fig:2}c and Fig.~\ref{fig:2}d as a function of $\beta$ and $\alpha$, respectively.
+%
+A pronounced maximum at $\beta \approx 1$ reflects the fact that comparable particle sizes produce the most frustrated, rigid contact network.
+%
+At low active fraction ($\a=0.1$), sparse active motion fails to break the backbone of passive force chains, so the system remains glassy for all $\beta$.
+%
+In the equally mixed case ($\alpha=0.5$), the system remains glassy up to $\beta\approx 1.6$: for $\beta<1$, large active particles reinforce the force-chain backbone, while for $1<\beta<1.6$, small actives increasingly invade interstitial voids and weaken cages without fully fluidizing the network. Only beyond $\beta\approx 1.6$ do small actives dominate cage breaking and eliminate the yield stress.
+%
+Further increase of $\alpha$ to $0.7$ shifts this transition to lower $\beta \sim 1.3$, whereas for $\alpha=0.9$ the transition returns to $\beta\sim 1.6$, a reentrance driven by the changing polydispersity of the mixture (Fig.~\ref{fig:1}).
+%
+In near-monodisperse systems ($\beta = 0.96, 1.04$), the yield stress $\sigma_Y$ decays monotonically with increasing active fraction (Fig.~\ref{fig:2}d)~\cite{Shee2025}.
+%
+In large-active regimes ($\beta = 0.50, 0.54$), $\sigma_Y$ initially falls with increasing $\alpha$ as active large particles begin to fracture the passive contact network, reaching a minimum around $\alpha \approx 0.3$, then rises again at higher $\alpha$ when the growing population of active particles percolates and rebuilds a load-bearing force-chain network.
+%
+In small-active regimes ($\beta = 1.86, 2.00$), $\sigma_Y$ decreases continuously and vanishes at $\alpha \approx 0.3$, showing that once a critical fraction of small interstitially active particles is reached, the structure fully fluidizes.
+%
+Collectively, the heat map in Fig.~\ref{fig:2}e of $\sigma_Y$ over the $\alpha$--$\beta$ plane reveals a sharp glass--fluid boundary, coincident with the $\mathcal{S}_{\sigma}=0.5$ contour of the $|\sigma_{xy}|$ skewness.
+%
+When the active fraction is low and the size ratio is small, the yield stress remains finite. At high active fraction and large size ratio, $\sigma_{Y}$ drops to zero as interstitial small actives fully fluidize the structure. The highest rigidity appears near the monodisperse passive limit $\beta\approx 1$ at low $\alpha$, where similar particle sizes and limited activity create the most frustrated network.
+
+
+The swap map in Fig.~\ref{fig:2}f makes the same point at fixed size distribution.
+%
+We define
+\begin{equation}
+\mathcal{A}(\alpha,\beta)=\log_{10}\frac{\sigma(\alpha,\beta)}{\sigma(1-\alpha,1/\beta)},
+\end{equation}
+using $\langle\sigma_{xy}\rangle$ at $\dot{\gamma}=10^{-6}$.
+%
+$\mathcal{A}=0$ would mean that rigidity is a property of polydispersity alone.
+%
+Instead $\mathcal{A}$ is systematically positive when large particles are motile and negative when small particles are motile, vanishing only near $\beta\approx 1$ and along the System~III pair, both members of which remain glassy (Table~\ref{tab:1}).
+%
+Size asymmetry and the way activity is distributed therefore each serve as essential controls for the mechanical phase behaviour of dense active--passive mixtures.
+
+
+%====== Figure 3 ========
+\begin{figure*}[!t]
+\begin{center}
+\includegraphics[width=\linewidth]{fig3.png}
+\caption{
+\textbf{Selective versus random activation at $\alpha=0.5$.}
+%
+Markers and line styles are shared by \textbf{a} and \textbf{b}.
+%
+\textbf{a}, PDFs of $|\sigma_{xy}|$ at $\dot{\gamma}=10^{-6}$ and $\beta=0.50$ (large actives under selective activation) at $\phi=0.69$ (filled diamonds, solid; open circles, dashed) and $\phi=0.68$ (open squares; dashed selective, dotted random).
+%
+\textbf{b}, Corresponding flow curves with Herschel--Bulkley overlays.
+%
+\textbf{c}, $\Delta\sigma=\sigma_{\mathrm{sel}}-\sigma_{\mathrm{rand}}$ at $\dot{\gamma}=10^{-6}$, scaled by $10^{4}$, versus $\beta$ at $\phi=0.68$ (teal open squares) and $\phi=0.69$ (crimson filled diamonds). Shading marks $\beta<1$.
+}
+\label{fig:3}
+\end{center}
+\end{figure*}
+\section*{Allocation, not mean activity}
+
+A PDI-preserving swap still changes which particles carry propulsion, but it does not by itself prove that the mean active fraction is irrelevant.
+%
+To hold $\alpha$ fixed while scrambling which sizes are motile, we compare selective activation with random activation: the same number of particles are self-propelled ($\alpha=0.5$), but in the random protocol they are chosen independently of radius (Methods).
+%
+Figure~\ref{fig:3} shows this control at $\beta=0.50$---the selective protocol in which only large particles are motile---and then across the full $\beta$ grid at two neighbouring densities.
+
+At $\phi=0.69$ and $\beta=0.50$, selective activation produces a peaked, glassy stress PDF and a finite yield stress, whereas random activation at the same $\alpha$ remains fluid-like (Fig.~\ref{fig:3}a,b).
+%
+The contrast is density-gated: at $\phi=0.68$, both protocols are fluid, with overlapping PDFs and decaying flow curves.
+%
+Thus the large-active glass is not a generic consequence of $\mathrm{Pe}=10$ or of $\alpha=0.5$; it appears only when motility is confined to the large class and the packing is high enough for that class to sustain a load-bearing network.
+
+The signed difference $\Delta\sigma(\beta)=\sigma_{\mathrm{sel}}-\sigma_{\mathrm{rand}}$ at $\dot{\gamma}=10^{-6}$ organises the full size-ratio scan (Fig.~\ref{fig:3}c).
+%
+For $\beta<1$, $\Delta\sigma>0$: selective activation of large particles is more rigid than a random assignment of the same activity.
+%
+For $\beta>1$, $\Delta\sigma<0$: selective activation of small particles is more fluid than random.
+%
+Near $\beta\approx 1$ the two protocols coincide, as expected when size classes are interchangeable.
+%
+Raising $\phi$ from $0.68$ to $0.69$ amplifies the large-active excess and deepens the small-active deficit, consistent with the glass--fluid boundary crossing this density window (Supplementary Fig.~S4c,d).
+%
+Mean coordination, bond-orientational order $Q_6$ and Morse contact load, recast by size class, do not track $\Delta\sigma$ (Supplementary Fig.~S3): the mechanical distinction is not a change in average structure visible at the pair-correlation level.
+
+
+%====== Figure 4 ========
+\begin{figure*}[!t]
+\begin{center}
+\includegraphics[width=\linewidth]{fig4.png}
+\caption{%
+\textbf{Glass-transition density, not large-particle packing.}
+%
+All panels are selective activation at $\alpha=0.5$.
+%
+\textbf{a}, Low-shear stress $\langle\sigma_{xy}\rangle(\dot{\gamma}=10^{-6})$ versus $\beta$ at packing densities $\phi=0.67$--$0.72$, showing a rigidity dome near $\beta\approx 1$.
+%
+\textbf{b}, Heat map of $\sigma_Y(\phi,\beta)$ for $\phi\ge 0.66$. White marks $\sigma_Y$ below the resolution floor.
+%
+\textbf{c}, Yield stress versus $\phi-\phi_G(\beta)$ with $\phi_G(\beta)=\phi_0+c[\ln\beta]^2$, fitted separately for large-active ($\beta<1$) and small-active ($\beta>1$) states.
+%
+\textbf{d}, The same low-shear stress at $\phi=0.69$ versus the large-particle packing fraction $\phi_{\mathrm{L}}/\phi$ does not collapse: large-active and small-active branches remain distinct.
+}
+\label{fig:4}
+\end{center}
+\end{figure*}
+\section*{No single glass line collapses both branches}
+
+We next vary packing density at fixed $\alpha=0.5$ under selective activation.
+%
+Low-shear stress versus $\beta$ retains a dome peaked near $\beta\approx 1$ across $\phi=0.67$--$0.72$ (Fig.~\ref{fig:4}a): near-monodisperse mixtures remain the most rigid, while both large and small size disparity introduce free volume that softens the structure.
+%
+The magnitude of that dome, and whether the large-active and small-active wings still carry a yield stress, depend strongly on $\phi$.
+%
+Constitutive flow curves at $\phi=0.68$ and $0.69$ for representative $\beta$ are given in Supplementary Fig.~S4c,d: at $\phi=0.68$ only near-monodisperse mixtures yield, whereas at $\phi=0.69$ large-active mixtures develop a plateau while small-active mixtures continue to flow.
+%
+The $\sigma_Y(\phi,\beta)$ map (Fig.~\ref{fig:4}b) locates this asymmetric window: the fluid region opens from the small-active side ($\beta>1$) at lower $\phi$ than from the large-active side.
+
+The relevant density is the activity-dependent glass line $\phi_G$, not the athermal jamming density.
+%
+If size ratio entered only as a shift of that line, $\sigma_Y$ would collapse when plotted against $\phi-\phi_G(\beta)$.
+%
+We take $\phi_G(\beta)=\phi_0+c[\ln\beta]^2$ and fit $\{\phi_0,c\}$ separately on $\beta<1$ and $\beta>1$ (Methods).
+%
+The two wings collapse onto distinct branches with different $c$ (Fig.~\ref{fig:4}c): large-active and small-active glasses do not share a single $\phi_G$.
+%
+A still simpler hypothesis, that rigidity tracks the volume fraction of large particles $\phi_{\mathrm{L}}$, fails outright (Fig.~\ref{fig:4}d): at fixed $\phi=0.69$, $\langle\sigma_{xy}\rangle$ versus $\phi_{\mathrm{L}}/\phi$ splits into two branches according to which class is motile.
+%
+Collapses against PDI or the active-particle packing fraction $\phi_a$ fail in the same way (Supplementary Fig.~S4a,b).
+%
+In the absence of activity, purely passive systems~\cite{Ikeda2012PRL} remain glassy in this density window, whereas fully active systems~\cite{Wiese2023PRL} fluidize more readily (Supplementary Fig.~S2).
+%
+Deviations of the mixture from the fully active limit are largest when the large particles are the motile species, consistent with Fig.~\ref{fig:3}.
+
+
+\section*{Outlook}
+
+Our study reveals a previously unexplored mechanism in which motility allocation between particles of different sizes governs rigidity in dense active--passive mixtures, producing re-entrant fluid--glass transitions and asymmetric rheological responses beyond those reported in earlier work~\cite{Berthier2014, Bi2016, Baconnier2022}.
+%
+By showing that size heterogeneity adds a distinct axis of control over mechanical phase behaviour, we establish a design principle in which adjusting the distribution of self-propulsion determines whether an assembly is fluid or solid.
+
+
+
+
+
+This control is achieved without changing the density or total activity: large particles form the stress-bearing backbone, acting as rigid obstacles when passive and reinforcing force chains when active, while small active particles move through interstitial channels to fluidize the structure.
+%
+A PDI-preserving swap and a random-activation control show that neither polydispersity nor the mean active fraction is sufficient.
+%
+Such tunability opens routes to adaptive soft materials whose mechanical state can be switched on demand.
+
+
+
+
+
+
+The clearest experimental test is a binary colloidal suspension in which only one size class is light-activated, since illumination can be moved between populations without changing composition. We predict that activating the larger class at fixed illumination power raises the yield stress relative to activating a randomly chosen subset of equal number, and that the effect appears only above a threshold packing fraction. Hydrodynamic coupling, neglected here, would modify the interstitial channels that small actives exploit and is the most likely source of quantitative disagreement.
+
+% References – up to 50.
+
+\bibliography{reference}
+
+\backmatter
+
+\section*{Methods}
+\subsection*{Model: active-passive mixtures in three dimensions}
+We model a binary mixture of active and passive particles in a three-dimensional cubic simulation box. The system comprises $N$ particles, where a fraction, $\a=N_{a}/N$, are active particles, and the rest are passive. To suppress crystallization, each category of particles is further equally divided into two subtypes~\cite{Olsson2007PRL, Ikeda2012PRL, Wiese2023PRL}: small and large radii, resulting in four distinct particle types (Fig.~\ref{fig:1}): active (A,B) and passive (C,D). The particle radii are defined as follows:
+\bea
+R_{A} &=& \f{R_{0}}{[\a + (1-\a) \b^{3}]^{1/3}}\,,
+\eea
+with $R_0=0.5$ is the base radii and $\b= R_{p} / R_{a}$ is the passive to active size ratio. The radii of particles B,D are scaled relative to their counterparts A,C by a factor of $\sqrt{2}$, ensuring consistent volume ratios. The cubic simulation box length $L$, is determined to maintain the target packing density:
+$L=(\sum_{k=1}^{4} N_k 4\pi R_k^3/3\phi)^{1/3}$, where $N_k$ is the number of particles of type $k$, and $R_k$ is their respective radius.
+
+The ensemble fractions are $f_{A}=f_{B}=\alpha/2$ and $f_{C}=f_{D}=(1-\alpha)/2$. The first and second moments of radius distribution are $\langle R \rangle= \sum_{k=1}^{4} f_k R_k$ and $\langle R^2 \rangle= \sum_{k=1}^{4} f_k R_k^2$, respectively. The polydispersity index is then defined as, $\mathrm{PDI}=\langle R^2 \rangle/\langle R \rangle^2$. The coefficient of variation is $\mathrm{CV}=\sqrt{\mathrm{PDI}-1}$ (quoted as a percentage in Table~\ref{tab:1}).
+%
+The minimum polydispersity occurs at $\beta = 1$ (for any $\alpha$), corresponding to $\mathrm{PDI} = 1.0295$ and $\mathrm{CV} = 0.1716$. Conversely, the maximum polydispersity occurs at $(\alpha,\beta) = (1/3,\,0.5)$ or $(2/3,\,2.0)$, corresponding to $\mathrm{PDI} = 1.1581$ and $\mathrm{CV} = 0.3976$. This range implies that, at its lowest, the particle ensemble is nearly monodisperse (only $\sim 17\%$ size variation), whereas at its highest the ensemble exhibits a substantial size spread (nearly $40\%$ variation).
+
+
+\subsubsection*{Interaction force}
+The interaction force on $i$-th particle is given by $\mu \Fv_i$ where $\Fv_i=\sum_{j\neq i} \Fv_{ij}$, and $\Fv_{ij}$ is the soft repulsive force between particle $i$ and its neighbor $j$. In our simulations, these interactions are modeled using a Morse potential that approximates harmonic repulsion. This potential is specified for both same‑type and different‑type particle pairs, allowing size‑dependent interaction parameters. For particles $i$ and $j$, the potential is given by:
+\bea
+U(r_{ij}) &=& U_0 \left[ e^{-2\kappa(r_{ij}-r_0)}-2e^{-\kappa (r_{ij}-r_0)}\right]\,,
+\eea
+where $U_0$ is the potential well depth, $\kappa$ controls its width, $r_{ij}$ is the inter-particle distance, and $r_{0}$ is the equilibrium distance. The parameters $U_0$, $\kappa$, and $r_0$ are chosen according to the four particle types: active (A,B) and passive (C,D). The equilibrium distances $r_0$ are computed as the average diameter of the interacting particle pair, while the cutoff distance ensures interaction truncation. We consider $\kappa = 0.01$ as the best fit for the harmonic interaction~\cite{Shee2025}. The normalization of Morse potential for any finite equilibrium distance gives $U_0=1/(e^{2\kappa r_0}-2e^{\kappa r_0}+1)$.
+%
+{\em Note,} explicit hydrodynamic interactions between the particles mediated by the medium are neglected. In our implementation, we consider the mobility coefficient size independent, given by base mobility coefficient $\mu=1$.
+%
+We truncate at $r_{\rm cut}=r_0$, so the interaction is purely repulsive and the attractive Morse tail is never sampled. Expanding about $r_0$ gives a pair stiffness $k_{ij}=2U_0\kappa^2=2\kappa^2/(e^{\kappa r_{0,ij}}-1)^2\simeq 2/r_{0,ij}^2$; normalising $U_0$ therefore fixes the contact energy scale rather than the stiffness, and at $\alpha=0.5$, $\beta=0.5$ the pair stiffness ranges from $0.68$ for the largest pair to $5.45$ for the smallest. At $k_BT=10^{-4}$ the thermal overlap is $\sqrt{2k_BT/k}\sim10^{-2}$ of a particle radius throughout.
+
+\subsubsection*{Active particles dynamics}
+The active particles(A,B) evolve with overdamped active Brownian particles (ABPs) dynamics
+\bea
+\dot{\rv}_i &=& v_0 \nv_i + \mu \Fv_i + \sqrt{2 D_t} \boldsymbol{\xi}_{i}(t)+ \gd y_i \boldsymbol{e}_x\,,\label{eom1}\\
+\dot{\nv}_i &=& \sqrt{2 D_r} \nv_i \times \boldsymbol{\nu}_{i}\,.
+\label{eom2}
+\eea
+The first term, $v_0 \nv_i$, represents the self-propulsion with active speed $v_0$, which acts along the orientation unit vector $\nv_i$. For passive particles(C,D), we consider $v_0=0$,  ensuring that the fluctuation-dissipation theorem is satisfied.
+%
+Both $\boldsymbol{\xi}_i(t)$ and $\boldsymbol{\nu}_i(t)$ are Gaussian white noise terms with zero mean and unit variance, and the translational diffusion coefficient $D_t=\mu k_B T$ and rotational diffusion coefficient $D_r=3D_{t}/a_0^2$, where $a_0=2R_0$ is the base diameter. The dynamical Eqs.~\eqref{eom1} and \eqref{eom2} are integrated using the Euler--Maruyama scheme~\cite{Raible2004} implemented in HOOMD‑blue~\cite{Anderson2020}.
+
+\subsubsection*{Shear velocity profile}
+We impose a linear velocity profile on the particles $\vs^i = (\gd y_i, 0, 0)$ and apply Lees--Edwards boundary conditions~\cite{Lees1972, Dhont1996, Coussot2005, Allen2017}.
+
+\subsubsection*{Initial sample preparation}
+
+All $N=1000$ particles are assigned their integer type labels $\{0,1,2,3\}$ and placed uniformly at random within the box $[-L/2,L/2]^{3}$.  To prevent unphysical overlaps, the random configuration is subsequently relaxed via a short, zero‑temperature energy minimization using the Morse potential.
+
+
+
+\subsubsection*{Parameter details}
+The dimensionless parameters are the packing density $\phi$, the active fraction $\alpha = N_a / N$, the size ratio $\beta=R_p/R_a$, P\'eclet number $\mathrm{Pe} = v_0 / (a_0 D_r)$, and the shear rate $\dot\gamma$.  We fix $\mathrm{Pe} = 10$ to maintain a constant advective‑to‑diffusive timescale for both active particles (A,B), and set $k_B T = 10^{-4}$ with simulation timestep $\Delta t = 10^{-2}$.  We then vary $\phi$, $\alpha$, and $\beta$ over
+$\phi \in [0.60,0.80]$, $\alpha \in [0,1]$, $\beta \in [0.5,2.0]$,
+and explore shear rates $\dot\gamma = 10^{-6},\,10^{-5},\,10^{-4},\,10^{-3},\,10^{-2}$.  This protocol allows us to isolate the influence of packing density, activity level, and size heterogeneity on the rheological response under shear.
+
+For each shear rate $\dot\gamma$ and integration timestep $\Delta t$, we run the simulation for total $[10/\dot\gamma]/\Delta t$ timesteps,
+and discarding the first $[5/\dot\gamma]/\Delta t$ timesteps to ensure steady state.
+%
+Over the remainder of the trajectory, we calculate the signed mean shear stress $\langle\sigma_{xy}\rangle$, viscosity and yield stress. Probability densities, skewness and excess kurtosis are computed from $|\sigma_{xy}|$.
+
+\subsection*{Selective and random activation}
+In the selective protocol, motility is assigned strictly by species: particles of types A and B are active and types C and D are passive, so the motile class is fixed by $\beta$.
+%
+In the random protocol at the same $\alpha$, a fraction $\alpha$ of all particles is chosen uniformly, independently of radius, and assigned $v_0>0$; the remainder are passive.
+%
+Both protocols are compared at $\alpha=0.5$ while $\beta$ and $\phi$ are varied (Fig.~\ref{fig:3}).
+
+\subsection*{Herschel--Bulkley fitting}
+
+To quantify yield stress, we fit the steady state shear stress versus shear rate data to the Herschel--Bulkley relation:
+\bea
+\langle\sigma_{xy}\rangle = \sigma_Y + K\,\dot\gamma^n,
+\eea
+where $\sigma_Y$ is the yield stress, $K$ the consistency index, and $n$ the flow exponent.
+%
+For each $(\alpha,\beta)$ combination, we compute the time averaged shear stress $\langle\sigma_{xy}\rangle$ at shear rates $\dot{\gamma}$ by averaging over the time once steady state is reached.
+%
+To ensure a well resolved yield plateau across all $(\alpha,\beta,\phi)$, we set the standard error in yield stress to satisfy: $\mathrm{err}(\sigma_{Y})<0.2\sigma_{Y}$.
+%
+States with $\sigma_Y$ below a numerical floor of $5\times 10^{-5}$ are treated as fluid in the heat maps.
+%
+All reported quantities are averaged over five independent initial configurations per state point. Quoted uncertainties are standard errors over those five replicas.
+
+\subsection*{Swap asymmetry and large-particle fraction}
+The swap partner of $(\alpha,\beta)$ is $(1-\alpha,1/\beta)$, using the nearest simulated $\beta$ on the logarithmic grid.
+%
+The large-particle packing fraction at $\alpha=0.5$ is $\phi_{\mathrm{L}}=\phi_a$ if $\beta<1$ and $\phi_{\mathrm{L}}=\phi-\phi_a$ if $\beta>1$, with $\phi_a=\alpha\phi/[\alpha+(1-\alpha)\beta^3]$ the active-species volume fraction.
+
+\subsection*{Glass-transition-density collapse}
+On the selective $\alpha=0.5$ dataset we retain states with $\sigma_Y>5\times 10^{-5}$ and fit
+\bea
+\sigma_Y &=& A\bigl[\phi-\phi_G(\beta)\bigr]^{\delta},\qquad
+\phi_G(\beta)=\phi_0+c[\ln\beta]^2,
+\eea
+separately for $\beta<1$ and $\beta>1$, with bounds $\phi_0\in[0.62,0.73]$, $c\in[0,1.5]$, $A>0$, and $\delta\in[0.3,4]$.
+
+\section*{Data availability}
+All data needed to evaluate the findings of the article are available within the article itself. Additional data related to this article are available from the corresponding author upon reasonable request.
+
+\section*{Code availability}
+The codes that were used for the findings of this study are openly available at \url{https://github.com/amirshee93/selective-activation-size-asymmetric-mixtures}.
+
+
+\section*{Acknowledgements}
+We gratefully acknowledge the use of the Vermont Advanced Computing Cluster (VACC) at the University of Vermont for the computational resources used in this work.
+
+
+\section*{Author Contributions}
+H.Y. conceived the project. A.S. and H.Y. conceptualized the project. A.S. and H.Y. setup the simulation codes. A.S. performed the research
+and simulations. A.S. and H.Y. designed the analysis methods. A.S. performed the analysis. A.S. and H.Y. wrote the article. H.Y. supervised the project.
+
+
+\section*{Additional Information}
+\bmhead{Supplementary information}
+The online version contains
+supplementary material available at [URL].
+
+\bmhead{Contact}Correspondence and requests for materials should be addressed to Amir Shee.
+
+\section*{Competing interests}
+The authors declare no competing interests.
+
+
+
+\end{document}

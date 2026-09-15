@@ -1,0 +1,35 @@
+.DS_Store
+**/.DS_Store
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.bak
+*.bak_*
+.venv/
+venv/
+
+# Movies and editor originals (GitHub file-size limit is 100 MB)
+Movies/
+**/*.tif
+**/*.tiff
+**/*.pptx
+**/*.ppt
+
+# Copyrighted PDFs and superseded figure drafts
+Reference/
+old_SI/
+
+# Submission correspondence (not part of the public code deposit)
+cover_letter.tex
+
+# Local Overleaf / editor debris
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.toc
