@@ -1,9 +1,3 @@
 numpy
 scipy
 matplotlib
-gsd
-h5py
-signac
-signac-flow
-hoomd
-freud

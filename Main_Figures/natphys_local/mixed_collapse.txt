@@ -1,2 +1,0 @@
-large active ($\beta<1$): phi0=0.6626, c=0.0360, A=0.0724, Delta=1.224, n=48
-small active ($\beta>1$): phi0=0.6711, c=0.0569, A=0.03405, Delta=0.925, n=37
