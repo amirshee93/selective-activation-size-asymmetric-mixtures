@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it using the metadata in this file."
+title: "Selective activation drives steady shear rheology in size-asymmetric mixtures: simulation code, source data, and figure scripts"
+type: software
+license: MIT
+repository-code: "https://github.com/amirshee93/selective-activation-size-asymmetric-mixtures"
+authors:
+  - family-names: Shee
+    given-names: Amir
+    affiliation: "Department of Physics, University of Vermont, Burlington, VT 05405, USA"
+    orcid: "https://orcid.org/0000-0003-1784-7737"
+  - family-names: Yue
+    given-names: Haicen
+    affiliation: "Department of Physics, University of Vermont, Burlington, VT 05405, USA"
+abstract: >-
+  HOOMD-blue/Signac three-dimensional Brownian dynamics simulation code for
+  sheared, dense binary mixtures of active and passive spheres in which only one
+  size class is self-propelled, species-resolved partial virial stress
+  decomposition, curated source datasets, and figure reproduction scripts for
+  the manuscript "Selective activation drives steady shear rheology in
+  size-asymmetric mixtures".
+keywords:
+  - active matter
+  - shear rheology
+  - yield stress
+  - size-asymmetric mixtures
+  - selective activation
+  - HOOMD-blue
