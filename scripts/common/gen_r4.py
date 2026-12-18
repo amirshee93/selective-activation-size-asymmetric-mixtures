@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Nature Physics main + SI figure set from local CSVs."""
+"""Build the main, Extended Data, and Supplementary figure set from local CSVs."""
 from __future__ import annotations
 
 import csv
