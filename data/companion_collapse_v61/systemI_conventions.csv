@@ -1,0 +1,7 @@
+conv,beta,label,x,sigmaY,yield_comp,yield_ours,sig_low,required_shift,shift_bound
+equal_force,0.5,large_active,0.0239311578298871,0.0003145929307717,True,True,0.0003830201504593,-0.0146182425593199,
+equal_force,2.0,small_active,0.0239311578298871,,False,False,2.241648983527216e-05,,s > -0.0108 (fluid at x)
+stokes_fixed_v0,0.5,large_active,0.0239311578298871,,False,False,2.348625e-05,,s > -0.0108 (fluid at x)
+stokes_fixed_v0,2.0,small_active,0.0239311578298871,0.000120130481442,True,False,0.0002146453,-0.011846847573409933,
+stokes_fixed_Pei,0.5,large_active,0.0239311578298871,0.0003441332204316,True,True,0.00039252,-0.0150940385899346,
+stokes_fixed_Pei,2.0,small_active,0.0239311578298871,,False,False,4.5444e-06,,s > -0.0108 (fluid at x)

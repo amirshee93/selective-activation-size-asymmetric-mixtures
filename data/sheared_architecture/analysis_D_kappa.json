@@ -1,0 +1,170 @@
+{
+ "finite": {
+  "kstar_point": [
+   0.19,
+   0.33,
+   0.26
+  ],
+  "boot_mid_median": 0.26,
+  "p16": 0.19999999999999998,
+  "p84": 0.375,
+  "p2_5": 0.11,
+  "p97_5": 0.44000000000000006,
+  "frac_lt1": 0.998,
+  "frac_plateau_contains1": 0.003
+ },
+ "all": {
+  "kstar_point": [
+   0.19,
+   0.33,
+   0.26
+  ],
+  "boot_mid_median": 0.26,
+  "p16": 0.195,
+  "p84": 0.37,
+  "p2_5": 0.11,
+  "p97_5": 0.44499999999999995,
+  "frac_lt1": 0.999,
+  "frac_plateau_contains1": 0.001
+ },
+ "boundary_k025": {
+  "thr": 0.013909803565108438,
+  "n_correct": 175,
+  "n": 177,
+  "auc": 0.9977941176470588,
+  "misclassified": [
+   {
+    "set": "rnd",
+    "alpha": 0.5,
+    "beta": 0.62,
+    "glass": true,
+    "slow": 0.00046178457019,
+    "sY": 0.000374305927044,
+    "ThR_D_m": 0.0098247819314921,
+    "ThB_D_m": 0.0208885616108871,
+    "Theta_D_k025": 0.015046922334213876,
+    "nbb_D": 0.013744
+   },
+   {
+    "set": "sel",
+    "alpha": 0.6,
+    "beta": 0.5,
+    "glass": true,
+    "slow": 0.0005048809680256,
+    "sY": 0.0004568424961763,
+    "ThR_D_m": 0.0061073306221509,
+    "ThB_D_m": 0.0361722377449202,
+    "Theta_D_k025": 0.015150390058380949,
+    "nbb_D": 0.011948
+   }
+  ]
+ },
+ "per_family_finite_k025": {
+  "act": {
+   "n": 17,
+   "correct": 17,
+   "n_glass": 8,
+   "n_flow": 9,
+   "fam_thr": 0.012668085758835025,
+   "glass_range": [
+    0.00707788517253265,
+    0.01107009455313175
+   ],
+   "flow_range": [
+    0.014266076964538299,
+    0.03505241858969002
+   ]
+  },
+  "rnd": {
+   "n": 14,
+   "correct": 13,
+   "n_glass": 14,
+   "n_flow": 0,
+   "fam_thr": null,
+   "glass_range": [
+    0.003394962064533025,
+    0.015046922334213876
+   ],
+   "flow_range": null
+  },
+  "sel": {
+   "n": 144,
+   "correct": 143,
+   "n_glass": 136,
+   "n_flow": 8,
+   "fam_thr": 0.014217993771697988,
+   "glass_range": [
+    0.0006234813100464948,
+    0.015150390058380949
+   ],
+   "flow_range": [
+    0.014882457377717399,
+    0.020841025287875275
+   ]
+  },
+  "stpe": {
+   "n": 2,
+   "correct": 2,
+   "n_glass": 2,
+   "n_flow": 0,
+   "fam_thr": null,
+   "glass_range": [
+    0.003758871044418825,
+    0.006917546449932425
+   ],
+   "flow_range": null
+  }
+ },
+ "empty_D_states": [
+  {
+   "set": "act",
+   "glass": false,
+   "0": 3
+  },
+  {
+   "set": "rnd",
+   "glass": false,
+   "0": 6
+  },
+  {
+   "set": "sel",
+   "glass": false,
+   "0": 18
+  },
+  {
+   "set": "sel",
+   "glass": true,
+   "0": 18
+  },
+  {
+   "set": "stpe",
+   "glass": false,
+   "0": 2
+  },
+  {
+   "set": "stpe",
+   "glass": true,
+   "0": 2
+  },
+  {
+   "set": "stv0",
+   "glass": false,
+   "0": 2
+  }
+ ],
+ "above_floor_labels": {
+  "n_glass": 205,
+  "n": 228,
+  "finite_glass": 174,
+  "finite_flow": 3,
+  "best_n_correct_finite": 177,
+  "plateau": [
+   0.03,
+   3.0
+  ],
+  "n_at_k1": 177,
+  "n_at_k0": 176,
+  "empty_glass": 31,
+  "empty_flow": 20
+ }
+}
